@@ -92,7 +92,7 @@
   input.langsel{position:absolute; opacity:0; pointer-events:none;}
   .lang-switch{position:sticky; top:0; z-index:10; background:var(--paper);
     border-bottom:1px solid var(--grid); padding:10px 24px;
-    display:flex; justify-content:flex-end;
+    display:flex; justify-content:flex-end; align-items:center; gap:18px;
     font-family:ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:.14em;}
   .lang-switch label{padding:5px 14px; border:1px solid var(--grid); cursor:pointer;
     background:var(--panel); color:var(--faint); user-select:none;}
@@ -111,6 +111,22 @@
   #lang-pt:checked ~ .lang-switch label[for="lang-pt"],
   #lang-ja:checked ~ .lang-switch label[for="lang-ja"]{
     background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  .home-link{color:var(--jet); text-decoration:none; letter-spacing:.14em; white-space:nowrap;}
+  .home-link:hover{text-decoration:underline;}
+  @media (max-width:700px){
+    .lang-switch{flex-wrap:wrap; gap:8px; padding:8px 14px 10px;}
+    .lang-switch > span{flex:0 0 100%; display:flex; justify-content:flex-end;}
+    .home-link{order:-1; margin-left:auto; font-size:11px; letter-spacing:.1em;}
+  }
+  .more{max-width:960px; margin:0 auto 46px; padding:0 24px;}
+  .more-box{max-width:74ch; margin:0 auto; background:var(--panel);
+    border:1px solid var(--grid); border-radius:12px; padding:22px 26px;}
+  .more-box p{margin:0 0 14px; font-size:16.5px;}
+  .more-box a{display:inline-block; color:var(--jet); text-decoration:none;
+    border:1px solid var(--jet); border-radius:8px; padding:8px 16px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; letter-spacing:.1em;}
+  .more-box a:hover{background:var(--jet); color:var(--paper);}
 </style>
 <style>table.cmp{border-collapse:collapse;font-size:12.5px;width:100%;margin:8px 0}table.cmp th,table.cmp td{border-bottom:1px solid var(--grid);padding:3px 6px;text-align:right}table.cmp td:first-child,table.cmp th:first-child{text-align:left}</style>
 <style>.part{max-width:74ch;margin:70px auto 0;padding-top:16px;border-top:2px solid var(--ink);font-size:16px;color:#31424a}.part b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-right:10px}</style>
@@ -148,7 +164,7 @@
 <input class="langsel" type="radio" name="lang" id="lang-es">
 <input class="langsel" type="radio" name="lang" id="lang-pt">
 <input class="langsel" type="radio" name="lang" id="lang-ja">
-<div class="lang-switch"><label for="lang-en">EN</label><label for="lang-de">DE</label><label for="lang-fr">FR</label><label for="lang-es">ES</label><label for="lang-pt">PT</label></div>
+<div class="lang-switch"><a class="home-link" href="https://joerxc.org/">&larr; joerxc.org</a><span><label for="lang-en">EN</label><label for="lang-de">DE</label><label for="lang-fr">FR</label><label for="lang-es">ES</label><label for="lang-pt">PT</label></span></div>
 
 <header>
   <div class="eyebrow" lang="en">19 June 2021 &middot; Del Rio &rarr; Amarillo &middot; 612 km &middot; world record</div>
@@ -2573,6 +2589,17 @@
 
 </main>
 
+
+<section class="more">
+  <div class="more-box">
+    <p lang="en">This piece is one part of a larger project: software built to understand flying, and the texts that come out of it.<br><a href="https://joerxc.org/">See the other projects &rarr;</a></p>
+    <p lang="de">Dieser Text ist Teil eines gr&ouml;sseren Projekts: Software, um das Fliegen zu verstehen, und die Texte, die daraus entstehen.<br><a href="https://joerxc.org/">Die anderen Projekte &rarr;</a></p>
+    <p lang="fr">Ce texte fait partie d&rsquo;un projet plus vaste&nbsp;: des logiciels pour comprendre le vol, et les textes qui en d&eacute;coulent.<br><a href="https://joerxc.org/">Voir les autres projets &rarr;</a></p>
+    <p lang="es">Este texto es parte de un proyecto m&aacute;s amplio: software para entender el vuelo, y los textos que surgen de &eacute;l.<br><a href="https://joerxc.org/">Ver los otros proyectos &rarr;</a></p>
+    <p lang="pt">Este texto faz parte de um projeto maior: software para entender o voo, e os textos que dele resultam.<br><a href="https://joerxc.org/">Ver os outros projetos &rarr;</a></p>
+    <p lang="ja">この記事は、より大きなプロジェクトの一部です — 飛ぶことを理解するためのソフトウェアと、そこから生まれる文章。<br><a href="https://joerxc.org/">ほかのプロジェクトを見る &rarr;</a></p>
+  </div>
+</section>
 <footer>
   <p lang="en">Analysis and text: J&ouml;rg Korner, July 2026. Errors and interpretations are the author's own; corrections welcome: joergkorner&#8203;&#64;&#8203;gmail&#46;com</p>
   <p lang="de">Analyse und Text: J&ouml;rg Korner, Juli 2026. Fehler und Interpretationen sind die des Autors; Korrekturen willkommen: joergkorner&#8203;&#64;&#8203;gmail&#46;com</p>
